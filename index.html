@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Doubt Solver</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <span>AI</span>
+      Doubt Solver
+    </div>
+
+    <nav>
+      <a href="#home" class="nav-link active">Home</a>
+      <a href="#ask" class="nav-link">Ask Doubt</a>
+      <a href="#recent" class="nav-link">Recent Questions</a>
+      <a href="#saved" class="nav-link">Saved Answers</a>
+      <a href="#notes" class="nav-link">Study Notes</a>
+      <a href="#flashcards" class="nav-link">Flashcards</a>
+      <a href="#quiz" class="nav-link">Practice Quiz</a>
+      <a href="#settings" class="nav-link">Settings</a>
+      <a href="#help" class="nav-link">Help</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <input id="globalSearch" type="search" placeholder="Search questions, notes, saved answers..." />
+      <button id="themeToggle" type="button">Dark</button>
+    </header>
+
+    <section id="home" class="page active hero">
+      <div class="hero-content">
+        <p class="eyebrow">Learning-first AI tutor</p>
+        <h1>Understand your doubts step by step.</h1>
+        <p>
+          Ask questions, upload notes, generate explanations, flashcards, quizzes,
+          and study notes without turning learning into copy-paste answers.
+        </p>
+        <a href="#ask" class="primary-btn nav-jump">Ask Your Doubt</a>
+      </div>
+
+      <div class="hero-card">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <h3>Today’s learning flow</h3>
+        <ul>
+          <li>Explain concept clearly</li>
+          <li>Practice with MCQs</li>
+          <li>Save revision notes</li>
+          <li>Review flashcards</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="ask" class="page">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Ask Doubt</p>
+          <h2>Describe what you want to understand</h2>
+        </div>
+        <div class="actions">
+          <button id="fullscreenBtn" type="button">Fullscreen</button>
+          <button id="splitBtn" type="button">Split</button>
+        </div>
+      </div>
+
+      <div class="workspace" id="workspace">
+        <form class="card input-card" id="doubtForm">
+          <div class="form-grid">
+            <label>Question Title
+              <input id="questionTitle" required placeholder="Why does recursion need a base case?" />
+            </label>
+
+            <label>Subject
+              <input id="subject" placeholder="Computer Science" />
+            </label>
+
+            <label>Topic
+              <input id="topic" placeholder="Recursion" />
+            </label>
+
+            <label>Difficulty
+              <select id="difficulty">
+                <option>Beginner</option>
+                <option>Simple</option>
+                <option>Detailed</option>
+                <option>Technical</option>
+                <option>Visual</option>
+              </select>
+            </label>
+
+            <label>Class / College Level
+              <input id="level" placeholder="Class 12 / Undergraduate" />
+            </label>
+
+            <label>Explanation Style
+              <select id="style">
+                <option>Step-by-step</option>
+                <option>Beginner friendly</option>
+                <option>With examples</option>
+                <option>Technical</option>
+                <option>Visual description</option>
+              </select>
+            </label>
+          </div>
+
+          <label>Your Doubt
+            <textarea id="questionBody" rows="10" placeholder="Explain what is confusing you. Add code, formulas, notes, or examples."></textarea>
+          </label>
+
+          <div class="drop-zone" id="dropZone">
+            <input id="fileInput" type="file" accept=".pdf,.docx,.txt,image/*" multiple />
+            <strong>Drop PDF, DOCX, TXT, or image files here</strong>
+            <span id="fileStatus">Future-ready for OCR and document parsing</span>
+          </div>
+
+          <div class="stats">
+            <span><strong id="wordCount">0</strong> words</span>
+            <span><strong id="charCount">0</strong> chars</span>
+            <span><strong id="readingTime">0</strong> min read</span>
+            <span><strong id="difficultyMeter">Easy</strong> difficulty</span>
+            <span><strong id="studyTime">5</strong> min study</span>
+          </div>
+        </form>
+
+        <section class="card">
+          <h3>AI Features</h3>
+          <div id="featureGrid" class="feature-grid"></div>
+        </section>
+      </div>
+
+      <section class="card output-card">
+        <div class="output-head">
+          <div>
+            <p class="eyebrow">AI Answer</p>
+            <h2>Explanation</h2>
+          </div>
+
+          <div class="actions">
+            <button id="copyBtn">Copy</button>
+            <button id="printBtn">Print</button>
+            <button id="txtBtn">TXT</button>
+            <button id="pdfBtn">PDF</button>
+            <button id="regenerateBtn">Regenerate</button>
+            <button id="bookmarkBtn">Bookmark</button>
+            <button id="shareBtn">Share</button>
+            <button id="saveBtn">Save</button>
+          </div>
+        </div>
+
+        <div id="loader" class="loader hidden">
+          <div class="progress"><span></span></div>
+          <p>Thinking through the concept...</p>
+        </div>
+
+        <article id="output" class="markdown">
+          <h3>Choose an AI feature</h3>
+          <p>Your explanation, examples, notes, quiz, or flashcards will appear here.</p>
+        </article>
+      </section>
+
+      <section class="card chat-card">
+        <h3>Follow-up Chat</h3>
+        <div id="promptChips" class="chips"></div>
+        <div id="chatHistory" class="chat-history"></div>
+
+        <form id="chatForm" class="chat-form">
+          <input id="chatInput" placeholder="Ask: simplify this, explain in Hindi, give another example..." />
+          <button type="submit">Send</button>
+        </form>
+      </section>
+    </section>
+
+    <section id="recent" class="page">
+      <div class="section-head">
+        <h2>Recent Questions</h2>
+        <select id="sortRecent">
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="pinned">Pinned first</option>
+        </select>
+      </div>
+      <div id="recentList" class="list"></div>
+    </section>
+
+    <section id="saved" class="page">
+      <h2>Saved Answers</h2>
+      <div id="savedList" class="list"></div>
+    </section>
+
+    <section id="notes" class="page">
+      <h2>Study Notes</h2>
+      <textarea id="studyNotes" rows="16" placeholder="Notes are generated automatically from saved doubts. You can edit them here."></textarea>
+      <button id="exportNotesBtn">Export Notes</button>
+    </section>
+
+    <section id="flashcards" class="page">
+      <h2>Flashcards</h2>
+      <div class="flashcard" id="flashcard">
+        <div class="flash-inner">
+          <div class="flash-front" id="flashFront">Generate or open flashcards</div>
+          <div class="flash-back" id="flashBack">Answer appears here</div>
+        </div>
+      </div>
+      <div class="actions center">
+        <button id="prevCard">Previous</button>
+        <button id="flipCard">Flip</button>
+        <button id="nextCard">Next</button>
+        <button id="shuffleCards">Shuffle</button>
+      </div>
+    </section>
+
+    <section id="quiz" class="page">
+      <h2>Practice Quiz</h2>
+      <div class="card">
+        <div class="quiz-progress"><span id="quizProgress"></span></div>
+        <div id="quizBox"></div>
+        <button id="nextQuestion">Next Question</button>
+        <p id="quizScore"></p>
+      </div>
+    </section>
+
+    <section id="settings" class="page">
+      <h2>Settings</h2>
+      <div class="card settings-grid">
+        <label>Theme
+          <select id="themeSetting">
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+
+        <label>Language
+          <select id="languageSetting">
+            <option>English</option>
+            <option>Hindi</option>
+            <option>Spanish</option>
+            <option>French</option>
+          </select>
+        </label>
+
+        <label>Font Size
+          <input id="fontSize" type="range" min="14" max="20" value="16" />
+        </label>
+
+        <label>Typing Speed
+          <input id="typingSpeed" type="range" min="10" max="80" value="35" />
+        </label>
+
+        <label>Response Length
+          <select id="responseLength">
+            <option>Short</option>
+            <option selected>Medium</option>
+            <option>Long</option>
+          </select>
+        </label>
+
+        <label class="checkbox">
+          <input id="autosave" type="checkbox" checked />
+          Autosave
+        </label>
+
+        <label class="checkbox">
+          <input id="animations" type="checkbox" checked />
+          Animations
+        </label>
+      </div>
+    </section>
+
+    <section id="help" class="page">
+      <h2>Help</h2>
+      <div class="card">
+        <p>
+          AI Doubt Solver is designed to explain concepts, not help with cheating
+          or active exams. Use it to understand, revise, and practice.
+        </p>
+        <p>
+          Backend route used by this frontend:
+          <code>https://ai-tool-backend-dr0k.onrender.com/api/ai</code>
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <p>AI Doubt Solver - Built for ethical, step-by-step learning.</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
